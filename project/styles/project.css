@@ -536,3 +536,68 @@ footer a {
 .reference-list a:hover {
     color: var(--navy);
 }
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 50px 8%;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+@media screen and (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image img {
+        height: auto;
+    }
+}
+.safety-image {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.safety-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+}
+@media screen and (max-width: 600px) {
+    .safety-image img {
+        height: 220px;
+    }
+}
+
+/* Web Development Image */
+
+.web-image {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.web-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+}
+
+@media screen and (max-width: 600px) {
+    .web-image img {
+        height: 220px;
+    }
+}
