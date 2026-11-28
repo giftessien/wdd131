@@ -1,13 +1,3 @@
-
-/* =================================
-   DIGITAL SKILLS FOR EVERYONE
-   Main Website Stylesheet
-================================= */
-
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
-
-/* CSS Variables */
 :root {
     --navy: #102A43;
     --blue: #2563EB;
@@ -17,8 +7,6 @@
     --white: #FFFFFF;
     --border: #CBD5E1;
 }
-
-/* General Reset */
 * {
     margin: 0;
     padding: 0;
@@ -45,7 +33,6 @@ p {
     margin-bottom: 15px;
 }
 
-/* Header */
 header {
     background-color: var(--navy);
     color: var(--white);
@@ -260,7 +247,6 @@ footer a {
     }
 }
 
-
 @media screen and (max-width: 600px) {
     header {
         flex-direction: row;
@@ -458,10 +444,6 @@ footer a {
 }
 
 
-/* =================================
-   QUIZ ANSWER HIGHLIGHTING
-================================= */
-
 .answer-button.correct {
     background-color: #d1fae5;
     border: 2px solid #16a34a;
@@ -474,10 +456,6 @@ footer a {
     color: #991b1b;
 }
 
-
-/* =================================
-   RESTART QUIZ BUTTON
-================================= */
 
 #restart-button {
     margin-top: 15px;
@@ -579,8 +557,6 @@ footer a {
         height: 220px;
     }
 }
-
-/* Web Development Image */
 
 .web-image {
     max-width: 1000px;
