@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Digital Skills for Everyone helps beginners and students develop digital literacy, learn web development, and stay safe online.">
+
+    <meta name="author" content="Akpan Enobong Essien">
+
+    <title>Digital Skills for Everyone | Home</title>
+
+    <link rel="stylesheet" href="styles/project.css">
+
+    <script src="scripts/project.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Digital Skills for Everyone</h1>
+            <p>Learn. Explore. Create. Grow.</p>
+        </div>
+
+       <button id="menu-button" aria-label="Open navigation menu" aria-expanded="false">
+        ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="web-development.html">Web Development</a>
+            <a href="digital-safety.html">Digital Safety</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="references.html">References</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Explore the Digital Future</h2>
+
+                <p>
+                    Learn essential digital skills at your own pace.
+                    Discover web development, improve your digital
+                    knowledge, and stay safe online.
+                </p>
+
+                <a href="web-development.html" class="button">
+                    Start Learning
+                </a>
+            </div>
+        </section>
+
+    
+        <section class="featured-topics">
+            <h2>Featured Learning Topics</h2>
+
+            <div class="cards">
+
+                <article class="card">
+                    <h3>Web Development</h3>
+
+                    <p>
+                        Learn the basics of HTML, CSS, and JavaScript
+                        and discover how websites are created.
+                    </p>
+
+                    <a href="web-development.html" class="button">
+                        Explore
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Digital Safety</h3>
+
+                    <p>
+                        Learn how to protect your personal information,
+                        recognize online scams, and browse safely.
+                    </p>
+
+                    <a href="digital-safety.html" class="button">
+                        Learn More
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Test Your Knowledge</h3>
+
+                    <p>
+                        Answer interactive questions and discover
+                        how much you have learned about digital skills.
+                    </p>
+
+                    <a href="quiz.html" class="button">
+                        Take the Quiz
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+    <section class="community">
+        <h2>Join Our Learning Community</h2>
+
+        <p>
+        By supporting each other, we can build a more digitally
+        skilled world. Start learning today and move towards
+        achieving your dream digital future.
+        </p>
+
+        <a href="web-development.html" class="button">
+        Get Started
+        </a>
+    </section>
+
+        <section class="feedback">
+            <h2>Share Your Feedback</h2>
+
+            <p>
+                We would love to know what you think about
+                Digital Skills for Everyone.
+            </p>
+
+            <form id="feedback-form">
+
+                <label for="visitor-name">Your Name</label>
+                <input type="text" id="visitor-name"
+                    name="visitor-name" required>
+
+                <label for="visitor-email">Email Address</label>
+                <input type="email" id="visitor-email"
+                    name="visitor-email" required>
+
+                <label for="visitor-feedback">Your Feedback</label>
+                <textarea id="visitor-feedback"
+                    name="visitor-feedback"
+                    rows="5" required></textarea>
+
+                <button type="submit">Submit Feedback</button>
+
+                <p id="form-message" aria-live="polite"></p>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Digital Skills for Everyone</p>
+        <p>Learn. Explore. Create. Grow.</p>
+
+        <p>
+            <a href="references.html">References</a>
+        </p>
+
+        <p>
+            &copy; <span id="currentyear"></span>
+            Digital Skills for Everyone
+        </p>
+
+        <p>Last modified: <span id="lastModified"></span></p>
+    </footer>
+
+</body>
+</html>

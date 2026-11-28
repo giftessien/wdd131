@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Learn how to stay safe online by protecting passwords, personal information, and avoiding internet scams with Digital Skills for Everyone.">
+
+    <meta name="author" content="Akpan Enobong Essien">
+    <title>Digital Skills Quiz | Digital Skills for Everyone</title>
+    <link rel="stylesheet" href="styles/project.css">
+    <script src="scripts/project.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Digital Skills for Everyone</h1>
+            <p>Learn. Explore. Create. Grow.</p>
+        </div>
+
+        <button id="menu-button" aria-label="Open navigation menu" aria-expanded="false">
+            ☰
+        </button>
+
+    <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="web-development.html">Web Development</a>
+        <a href="digital-safety.html">Digital Safety</a>
+        <a href="quiz.html" class="active">Quiz</a>
+        <a href="references.html">References</a>
+    </nav>
+    </header>
+
+   
+<main>
+    <section class="web-intro">
+        <h2>Test Your Digital Skills</h2>
+        <p>
+            Welcome to our digital skills quiz! Test what your knowledge
+            about web development and digital safety.
+            Choose the correct answer and see how much you know.
+        </p>
+    </section>
+
+    <section class="quiz-section">
+        <h2>Digital Skills Quiz</h2>
+
+       <div id="question-container">
+    <h3 id="question">Your question will appear here.</h3>
+
+    <div id="answer-buttons"></div>
+</div>
+
+        <p id="question-progress"></p>
+
+            <button id="next-button" disabled>Next Question</button>
+
+        <button id="restart-button" hidden>Restart Quiz</button>
+
+        <p id="quiz-result" aria-live="polite"></p>
+        <p id="best-score"></p>
+    </section>
+
+    </main>
+
+    <footer>
+        <p>Digital Skills for Everyone</p>
+        <p>Learn. Explore. Create. Grow.</p>
+
+        <p><a href="references.html">References</a></p>
+
+        <p>
+            &copy; <span id="currentyear"></span>
+            Digital Skills for Everyone
+        </p>
+
+        <p>Last modified: <span id="lastModified"></span></p>
+    </footer>
+
+</body>
+</html>

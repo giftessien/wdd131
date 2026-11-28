@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Learn the basics of web development, including HTML, CSS, and JavaScript, with Digital Skills for Everyone.">
+
+    <meta name="author" content="Akpan Enobong Essien">
+
+    <title>Web Development | Digital Skills for Everyone</title>
+
+    <link rel="stylesheet" href="styles/project.css">
+    <script src="scripts/project.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Digital Skills for Everyone</h1>
+            <p>Learn. Explore. Create. Grow.</p>
+        </div>
+
+        <button id="menu-button" aria-label="Open navigation menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="index.html">Home</a>
+            <a href="web-development.html" class="active">Web Development</a>
+            <a href="digital-safety.html">Digital Safety</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="references.html">References</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="web-intro">
+            <h2>Introduction to Web Development</h2>
+
+            <p>
+               web development is the act of building websites that allow people
+               to access information, communicate, learn, shop, 
+               and perform different activities online. This is the ability of turning
+               ideas into functional websites and web applications.
+            </p>
+        </section>
+
+        <section class="web-topics">
+            <h2>The Three Main Technologies</h2>
+
+           
+            <article class="card">
+                <h3> HTML – Website Structure</h3>
+
+                <p>
+                 HTML stands for HyperText Markup Language. It provides
+                 the structure and content of a website, such as headings,
+                 paragraphs, images, and links.
+                </p>
+
+                <h4>Example:</h4>
+
+                <pre><code>&lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+                &lt;p&gt;I am a beginner in web development.&lt;/p&gt;</code></pre>
+
+                <p>
+                <strong>Remember:</strong> HTML provides the foundation
+                of every web page.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3> CSS – Website Design</h3>
+
+                 <p>
+                 CSS stands for Cascading Style Sheets. It controls the
+                 appearance of a website, including colours, fonts,
+                 spacing, layouts, and responsive designs.
+                </p>
+
+                <h4>Example:</h4>
+
+                 <pre><code>h1 {
+                 color: blue;
+                 text-align: center;
+                 }</code></pre>
+
+                 <p>
+                    <strong>Remember:</strong> CSS makes websites attractive
+                    and visually appealing.
+                 </p>
+            </article>
+
+            <article class="card">
+                <h3> JavaScript – Website Interaction</h3>
+
+                <p>
+                    JavaScript is a programming language that makes websites
+                    interactive. It allows users to click buttons, submit
+                    forms, answer quizzes, and interact with web pages.
+                </p>
+
+                <h4>Example:</h4>
+
+                <pre><code>const button = document.querySelector("button");
+
+                button.addEventListener("click", function() {
+                alert("Welcome to web development!");
+                });</code></pre>
+
+                <p>
+                <strong>Remember:</strong> JavaScript adds behavior
+                and interactivity to websites.
+                </p>
+            </article>
+
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Digital Skills for Everyone</p>
+        <p>Learn. Explore. Create. Grow.</p>
+
+        <p><a href="references.html">References</a></p>
+
+        <p>
+            &copy; <span id="currentyear"></span>
+            Digital Skills for Everyone
+        </p>
+
+        <p>Last modified: <span id="lastModified"></span></p>
+    </footer>
+
+</body>
+</html>
