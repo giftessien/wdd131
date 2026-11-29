@@ -1,6 +1,3 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
-
 * {
     margin: 0;
     padding: 0;
@@ -111,7 +108,6 @@ footer {
 
 /* DIGITAL SKILLS FOR EVERYONE - SITE PLAN */
 
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
 
 :root {
     --navy: #102A43;
