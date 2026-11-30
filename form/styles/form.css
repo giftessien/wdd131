@@ -6,14 +6,14 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #f2f4f7;
-    color: #222;
+    color: #222222;
     margin: 0;
     padding: 0;
 }
 
 header {
     background-color: #102a43;
-    color: white;
+    color: #ffffff;
     text-align: center;
     padding: 20px;
 }
@@ -30,7 +30,7 @@ main {
 }
 
 form {
-    background-color: white;
+    background-color: #ffffff;
     padding: 25px;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
@@ -54,13 +54,13 @@ textarea {
     width: 100%;
     padding: 12px;
     margin-top: 8px;
-    border: 1px solid #999;
+    border: 1px solid #999999;
     border-radius: 5px;
     font-size: 1rem;
 }
 
 fieldset {
-    border: 1px solid #bbb;
+    border: 1px solid #bbbbbb;
     border-radius: 6px;
     margin: 20px 0;
     padding: 15px;
@@ -70,16 +70,18 @@ legend {
     padding: 0 8px;
 }
 
+/* Rating */
 .rating-options {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     margin-top: 12px;
 }
 
 .rating-options label {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
+    color: #f59e0b;
     cursor: pointer;
 }
 
@@ -93,8 +95,11 @@ fieldset label {
     font-weight: normal;
 }
 
-input[type="checkbox"] {
+fieldset input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
     margin-right: 8px;
+    cursor: pointer;
 }
 
 textarea {
@@ -102,10 +107,10 @@ textarea {
     resize: vertical;
 }
 
-input[type="submit"] {
+button[type="submit"] {
     width: 100%;
     background-color: #2563eb;
-    color: white;
+    color: #ffffff;
     padding: 14px;
     margin-top: 20px;
     border: none;
@@ -115,8 +120,20 @@ input[type="submit"] {
     cursor: pointer;
 }
 
-input[type="submit"]:hover {
+button[type="submit"]:hover {
     background-color: #102a43;
+}
+
+button[type="submit"]:focus {
+    outline: 3px solid #22d3ee;
+    outline-offset: 3px;
+}
+
+select:hover,
+input[type="date"]:hover,
+input[type="text"]:hover,
+textarea:hover {
+    border-color: #2563eb;
 }
 
 input:focus,
@@ -128,7 +145,7 @@ textarea:focus {
 
 footer {
     background-color: #102a43;
-    color: white;
+    color: #ffffff;
     text-align: center;
     padding: 18px;
     margin-top: 30px;
@@ -143,31 +160,4 @@ footer {
     form {
         padding: 18px;
     }
-}
-
-.rating-options {
-    gap: 12px;
-}
-
-.rating-options label {
-    font-size: 1.4rem;
-    color: #f59e0b;
-}
-
-fieldset input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-}
-
-select:hover,
-input[type="date"]:hover,
-input[type="text"]:hover,
-textarea:hover {
-    border-color: #2563eb;
-}
-
-input[type="submit"]:focus {
-    outline: 3px solid #22d3ee;
-    outline-offset: 3px;
 }
