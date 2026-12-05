@@ -1,4 +1,15 @@
 
+/* =========================================
+   DIGITAL SKILLS FOR EVERYONE
+   Main JavaScript File
+   Author: Akpan Enobong Essien
+========================================= */
+
+
+/* =========================================
+   1. FOOTER DATE AND LAST MODIFIED
+========================================= */
+
 const currentYear = document.querySelector("#currentyear");
 const lastModified = document.querySelector("#lastModified");
 
@@ -9,6 +20,11 @@ if (currentYear) {
 if (lastModified) {
     lastModified.textContent = document.lastModified;
 }
+
+
+/* =========================================
+   2. RESPONSIVE NAVIGATION MENU
+========================================= */
 
 const menuButton = document.querySelector("#menu-button");
 const navigation = document.querySelector("#navigation");
@@ -23,7 +39,7 @@ if (menuButton && navigation) {
 
         menuButton.textContent = isOpen ? "✕" : "☰";
 
-        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.setAttribute("aria-expanded", String(isOpen));
 
         menuButton.setAttribute(
             "aria-label",
@@ -34,6 +50,11 @@ if (menuButton && navigation) {
 
 }
 
+
+/* =========================================
+   3. FEEDBACK FORM
+========================================= */
+
 const feedbackForm = document.querySelector("#feedback-form");
 const formMessage = document.querySelector("#form-message");
 
@@ -43,28 +64,26 @@ if (feedbackForm && formMessage) {
 
         event.preventDefault();
 
-        const visitorName =
-            document.querySelector("#visitor-name").value.trim();
+        const visitorName = document.querySelector("#visitor-name");
+        const visitorEmail = document.querySelector("#visitor-email");
+        const visitorFeedback = document.querySelector("#visitor-feedback");
 
-        const visitorEmail =
-            document.querySelector("#visitor-email").value.trim();
+        if (!visitorName || !visitorEmail || !visitorFeedback) {
+            return;
+        }
 
-        const visitorFeedback =
-            document.querySelector("#visitor-feedback").value.trim();
+        const name = visitorName.value.trim();
+        const email = visitorEmail.value.trim();
+        const feedback = visitorFeedback.value.trim();
 
-        if (
-            visitorName === "" ||
-            visitorEmail === "" ||
-            visitorFeedback === ""
-        ) {
+        if (name === "" || email === "" || feedback === "") {
 
-            formMessage.textContent =
-                "Please complete all the fields.";
+            formMessage.textContent = "Please complete all the fields.";
 
         } else {
 
             formMessage.textContent =
-                `Thank you, ${visitorName}! Your feedback has been received.`;
+                `Thank you, ${name}! Your feedback has been received.`;
 
             feedbackForm.reset();
 
@@ -74,6 +93,10 @@ if (feedbackForm && formMessage) {
 
 }
 
+
+/* =========================================
+   4. QUIZ QUESTIONS
+========================================= */
 
 const quizQuestions = [
 
@@ -133,14 +156,24 @@ const quizQuestions = [
     }
 
 ];
-    const questionElement = document.querySelector("#question");
-    const answerButtons = document.querySelector("#answer-buttons");
-    const nextButton = document.querySelector("#next-button");
-    const progressElement = document.querySelector("#question-progress");
-    const resultElement = document.querySelector("#quiz-result");
-    const bestScoreElement = document.querySelector("#best-score");
-    const restartButton = document.querySelector("#restart-button");
 
+
+/* =========================================
+   5. QUIZ ELEMENTS
+========================================= */
+
+const questionElement = document.querySelector("#question");
+const answerButtons = document.querySelector("#answer-buttons");
+const nextButton = document.querySelector("#next-button");
+const progressElement = document.querySelector("#question-progress");
+const resultElement = document.querySelector("#quiz-result");
+const bestScoreElement = document.querySelector("#best-score");
+const restartButton = document.querySelector("#restart-button");
+
+
+/* =========================================
+   6. QUIZ FUNCTIONALITY
+========================================= */
 
 if (
     questionElement &&
@@ -155,13 +188,13 @@ if (
     let currentQuestionIndex = 0;
     let score = 0;
 
+    /* Display the current question */
+
     function displayQuestion() {
 
-        const currentQuestion =
-            quizQuestions[currentQuestionIndex];
+        const currentQuestion = quizQuestions[currentQuestionIndex];
 
-        questionElement.textContent =
-            currentQuestion.question;
+        questionElement.textContent = currentQuestion.question;
 
         answerButtons.innerHTML = "";
 
@@ -170,15 +203,22 @@ if (
 
         nextButton.disabled = true;
 
+        progressElement.textContent =
+            `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
+
+        /* Create answer buttons */
+
         currentQuestion.answers.forEach(function (answer) {
 
             const button = document.createElement("button");
 
+            button.type = "button";
             button.textContent = answer;
-
             button.classList.add("answer-button");
 
             button.addEventListener("click", function () {
+
+                /* Check the selected answer */
 
                 if (answer === currentQuestion.correctAnswer) {
 
@@ -189,8 +229,6 @@ if (
 
                     resultElement.style.color = "green";
 
-                    button.classList.add("correct");
-
                 } else {
 
                     resultElement.textContent =
@@ -198,44 +236,50 @@ if (
 
                     resultElement.style.color = "red";
 
-                    button.classList.add("incorrect");
-
                 }
 
-                answerButtons.querySelectorAll("button").forEach(
-                    function (btn) {
+                /* Disable all answers and show the correct one */
 
-                        if (
-                            btn.textContent ===
-                            currentQuestion.correctAnswer
-                        ) {
+                const allButtons =
+                    answerButtons.querySelectorAll("button");
 
-                            btn.classList.add("correct");
+                allButtons.forEach(function (answerButton) {
 
-                        }
+                    if (
+                        answerButton.textContent ===
+                        currentQuestion.correctAnswer
+                    ) {
 
-                        btn.disabled = true;
+                        answerButton.classList.add("correct");
+
+                    } else if (answerButton === button) {
+
+                        answerButton.classList.add("incorrect");
 
                     }
-                );
 
+                    answerButton.disabled = true;
+
+                });
 
                 nextButton.disabled = false;
 
             });
 
-
             answerButtons.appendChild(button);
 
         });
 
-
-        progressElement.textContent =
-            `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
-
     }
 
+
+    /* Move to the next question */
+
     nextButton.addEventListener("click", function () {
+
+        if (nextButton.disabled) {
+            return;
+        }
 
         currentQuestionIndex++;
 
@@ -244,6 +288,8 @@ if (
             displayQuestion();
 
         } else {
+
+            /* Display final score */
 
             questionElement.textContent = "Quiz Completed!";
 
@@ -257,9 +303,9 @@ if (
 
             resultElement.style.color = "green";
 
+            /* Save the best score */
 
-            let bestScore =
-                localStorage.getItem("bestScore");
+            let bestScore = localStorage.getItem("bestScore");
 
             if (
                 bestScore === null ||
@@ -275,52 +321,54 @@ if (
             bestScoreElement.textContent =
                 `Your best score is ${bestScore} out of ${quizQuestions.length}.`;
 
-            nextButton.style.display = "none";
+            nextButton.hidden = true;
 
             restartButton.hidden = false;
 
         }
+
     });
+
+
+    /* Restart the quiz */
 
     restartButton.addEventListener("click", function () {
 
-    
         currentQuestionIndex = 0;
-
         score = 0;
 
         resultElement.textContent = "";
-
         resultElement.style.color = "";
 
-        const savedBestScore =
-            localStorage.getItem("bestScore");
+        const savedBestScore = localStorage.getItem("bestScore");
 
         bestScoreElement.textContent =
             savedBestScore === null
-                ? ""
+                ? "No previous score yet."
                 : `Your best score is ${savedBestScore} out of ${quizQuestions.length}.`;
 
-        nextButton.style.display = "inline-block";
-
+        nextButton.hidden = false;
         nextButton.disabled = true;
 
         restartButton.hidden = true;
 
         displayQuestion();
 
-
-        console.log("Question:", questionElement);
-        console.log("Answers:", answerButtons);
-        console.log("Next:", nextButton);
-        console.log("Progress:", progressElement);
-        console.log("Result:", resultElement);
-        console.log("Best score:", bestScoreElement);
-        console.log("Restart:", restartButton);
-
     });
 
+
+    /* Initialize the quiz */
+
     restartButton.hidden = true;
+
+    nextButton.hidden = false;
+
+    const savedBestScore = localStorage.getItem("bestScore");
+
+    bestScoreElement.textContent =
+        savedBestScore === null
+            ? "No previous score yet."
+            : `Your best score is ${savedBestScore} out of ${quizQuestions.length}.`;
 
     displayQuestion();
 
