@@ -1,45 +1,150 @@
 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Roboto", sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+}
+
+header {
+    background-color: #102a43;
+    color: #ffffff;
+    padding: 20px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a:focus {
+    color: #ffffff;
+    background-color: #2563eb;
+    text-decoration: underline;
+}
+
+nav a:focus {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+}
+
+#menu-button {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+main > h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
 .temples-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 25px;
-    padding: 20px;
 }
 
 .temple-card {
-    background-color: white;
+    margin: 0;
     padding: 15px;
+    background-color: #ffffff;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
 }
 
 .temple-card img {
-    width: 100%;
-    height: auto;
     display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
     margin-top: 15px;
+    border-radius: 6px;
 }
 
-nav a:hover {
-    color: #ffffff;
-    background-color: #2563EB;
-    text-decoration: underline;
+.temple-card h2 {
+    color: #102a43;
+    font-size: 1.2rem;
 }
 
-nav a:focus {
+footer {
+    background-color: #102a43;
     color: #ffffff;
-    background-color: #2563EB;
-    outline: 2px solid #22D3EE;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
 }
 
-nav a:hover {
-    color: #ffffff;
-    background-color: #2563EB;
-    text-decoration: underline;
-}
+@media screen and (max-width: 600px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
 
-nav a:focus {
-    color: #ffffff;
-    background-color: #2563EB;
-    outline: 2px solid #22D3EE;
+    #menu-button {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 5px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        display: block;
+        text-align: center;
+    }
+
+    main {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .temples-container {
+        grid-template-columns: 1fr;
+    }
 }
